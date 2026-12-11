@@ -1,0 +1,14 @@
+{
+  // Builds dist/ (ESM JavaScript and .d.ts), the files the package ships. Inside the Mailxoft
+  // monorepo, packages import src/ directly. NodeNext makes tsc check that every import ends in .js.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noEmit": false,
+    "declaration": true,
+    "outDir": "dist",
+    "rootDir": "src"
+  },
+  "include": ["src"]
+}

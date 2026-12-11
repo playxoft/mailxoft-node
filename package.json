@@ -1,0 +1,56 @@
+{
+  "name": "mailxoft",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for the Mailxoft email API. Zero dependencies.",
+  "keywords": [
+    "mailxoft",
+    "email",
+    "transactional-email",
+    "email-api",
+    "amazon-ses",
+    "otp",
+    "magic-link",
+    "webhooks"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/playxoft/mailxoft-node#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/playxoft/mailxoft-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/playxoft/mailxoft-node/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "compile": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run compile"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "4.1.12"
+  }
+}

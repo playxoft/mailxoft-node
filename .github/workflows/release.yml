@@ -1,0 +1,42 @@
+name: Release
+
+# Publishes to npm when a tag like v0.1.0 is pushed. It does nothing until the
+# repository has an NPM_TOKEN secret (an npm token that may publish mailxoft).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # npm provenance
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - name: Check that the tag matches package.json
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME but package.json says $version."
+            exit 1
+          fi
+      # The token is only given to this step. prepublishOnly typechecks, tests and compiles first.
+      - name: Publish to npm
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NPM_TOKEN" ]; then
+            echo "::notice::No NPM_TOKEN secret yet, so nothing was published."
+            exit 0
+          fi
+          NODE_AUTH_TOKEN="$NPM_TOKEN" npm publish --provenance
